@@ -1,4 +1,4 @@
-import { Pencil, Utensils, TrendingUp, Check, X, Star, MessageSquare } from 'lucide-react';
+import { Pencil, Utensils, TrendingUp, Check, X, Star, MessageSquare, FileText, Layout, HandCoins, Rocket, Info } from 'lucide-react';
 import phoneImage from './public/phone.jpeg';
 import burgerThumb from './public/mortys_burger.png';
 import chickenThumb from './public/pollito_con_papas.png';
@@ -20,15 +20,15 @@ const PRICING_PLANS = [
   {
     id: 1,
     name: 'Básico',
-    price: 'S/ 150',
+    price: 'S/ 100',
     suffix: 'pago único',
     includes: [
       'Diseño básico según categoría del restaurante',
-      'Imágenes profesionales editadas por categoría',
-      'Edición de platos',
+      'Imágenes profesionales por categoría',
       'Código QR',
     ],
     excludes: [
+      'Edición de platos',
       'Fotos a cada plato',
       'Pedidos directos a WhatsApp',
       'Diseño profesional',
@@ -39,21 +39,22 @@ const PRICING_PLANS = [
   {
     id: 2,
     name: 'Estándar',
-    price: 'S/ 235',
+    price: 'S/ 209',
     suffix: 'pago único',
     includes: [
       'Diseño básico según categoría del restaurante',
-      'Imágenes semi-profesionales por plato',
+      'Imágenes profesionales por categoría',
       'Edición de platos',
       'Código QR',
       'Pedidos directos a WhatsApp',
+      'Diseño digital en PDF A4 para impresión',
     ],
     excludes: [
-      'Diseño profesional',
-      'Secciones custom',
+      'Fotos a cada plato',
+      'Diseño profesional personalizado',
     ],
-    isPopular: false,
-    buttonText: 'ELEGIR PLAN',
+    isPopular: true,
+    buttonText: 'OBTENER AHORA',
   },
   {
     id: 3,
@@ -62,15 +63,16 @@ const PRICING_PLANS = [
     suffix: 'pago único',
     includes: [
       'Diseño profesional personalizado',
-      'Imágenes semi-profesionales por plato',
+      'Imágenes profesionales por plato',
       'Edición de platos',
       'Código QR',
       'Pedidos directos a WhatsApp',
       'Secciones custom',
+      'Diseño digital en PDF A4 para impresión',
     ],
     excludes: [],
-    isPopular: true,
-    buttonText: 'OBTENER AHORA',
+    isPopular: false,
+    buttonText: 'ELEGIR PLAN',
   },
 ];
 
@@ -206,6 +208,50 @@ export default function App() {
                 </a>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cómo Trabajamos Section */}
+      <section className="py-24 px-6 relative">
+        <div className="max-w-screen-xl mx-auto">
+          <h2 className="font-headline text-3xl font-bold mb-4 text-center">Cómo Trabajamos</h2>
+          <p className="text-on-surface-variant text-center max-w-2xl mx-auto mb-16">
+            Un proceso transparente y sin riesgos para digitalizar tu negocio.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+            {/* Horizontal line for desktop steps */}
+            <div className="hidden md:block absolute top-[2.5rem] left-[12%] w-[76%] h-0 border-t-2 border-dashed border-primary/30 z-0"></div>
+
+            {[
+              { id: 1, icon: FileText, title: '1. Tu Información', desc: 'Confirmas el plan y nos envías tu carta física o la lista de categorías y platos.' },
+              { id: 2, icon: Layout, title: '2. Maqueta Inicial', desc: 'Elaboramos una maqueta preliminar de tu menú digital para que aprecies nuestro diseño sin compromiso.' },
+              { id: 3, icon: HandCoins, title: '3. Inicio (30%)', desc: 'Si el diseño es de tu agrado, solicitamos un abono del 30% como adelanto para proceder con el desarrollo.' },
+              { id: 4, icon: Rocket, title: '4. Entrega (70%)', desc: 'Al finalizar, te entregamos tu menú digital al 100% y nos realizas el abono del 70% restante.' }
+            ].map((step) => (
+              <div key={step.id} className="relative z-10 flex flex-col items-center text-center">
+                <div className="w-20 h-20 rounded-full bg-surface-container shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-outline-variant/10 flex items-center justify-center mb-6 relative group overflow-hidden">
+                  <div className="absolute inset-0 bg-primary/10 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                  <step.icon className="w-8 h-8 text-primary relative z-10 group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <h3 className="font-headline text-lg font-bold mb-3">{step.title}</h3>
+                <p className="text-sm text-on-surface-variant leading-relaxed px-2">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Terms & Conditions */}
+          <div className="mt-20 max-w-3xl mx-auto border border-outline-variant/30 bg-surface-container-lowest rounded-xl p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 shadow-md transition-all hover:shadow-lg">
+            <div className="bg-primary/10 p-4 rounded-full flex-shrink-0 mt-1">
+              <Info className="w-6 h-6 text-primary" />
+            </div>
+            <div className="text-center sm:text-left">
+              <h4 className="font-headline font-bold text-lg mb-2">Términos Adicionales para Redes Sociales</h4>
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                Si no cuentas con perfiles oficiales en redes sociales para tu negocio, nosotros nos encargamos de crear y configurar todos tus accesos desde cero. Al finalizar, te entregamos el control total por un <strong className="text-primary font-bold bg-primary/10 px-1 py-0.5 rounded">costo adicional de S/ 20</strong>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
